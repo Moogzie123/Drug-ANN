@@ -1,0 +1,99 @@
+[hetionet] Loaded cached data from data/processed/hetionet_heterodata.pt
+[data] train=916 val=114 test=115 edges | neg_ratio=5
+Training:   0%|          | 0/95 [00:00<?, ?it/s]Epoch 0006/100 | train_total=0.6231 link=0.5989 drift=0.2279 traj=0.0275 | val=0.6092 | batches=11
+Training:   1%|          | 1/95 [00:39<1:01:21, 39.16s/it]Epoch 0007/100 | train_total=0.5908 link=0.5661 drift=0.2336 traj=0.0276 | val=0.5685 | batches=11
+Training:   2%|▏         | 2/95 [01:19<1:01:50, 39.89s/it]Epoch 0008/100 | train_total=0.5511 link=0.5248 drift=0.2496 traj=0.0278 | val=0.5282 | batches=11
+Training:   3%|▎         | 3/95 [02:00<1:01:52, 40.35s/it]Epoch 0009/100 | train_total=0.5084 link=0.4782 drift=0.2875 traj=0.0284 | val=0.4891 | batches=11
+Training:   4%|▍         | 4/95 [02:41<1:01:35, 40.60s/it]Epoch 0010/100 | train_total=0.4867 link=0.4498 drift=0.3545 traj=0.0295 | val=0.4854 | batches=11
+Training:   5%|▌         | 5/95 [03:20<1:00:15, 40.17s/it]Epoch 0011/100 | train_total=0.4828 link=0.4460 drift=0.3536 traj=0.0294 | val=0.4777 | batches=11
+Training:   6%|▋         | 6/95 [04:00<59:07, 39.86s/it]  Epoch 0012/100 | train_total=0.4781 link=0.4453 drift=0.3137 traj=0.0288 | val=0.4768 | batches=11
+Training:   7%|▋         | 7/95 [04:40<58:47, 40.08s/it]Epoch 0013/100 | train_total=0.4754 link=0.4440 drift=0.2992 traj=0.0285 | val=0.4724 | batches=11
+Training:   8%|▊         | 8/95 [05:22<59:05, 40.76s/it]Epoch 0014/100 | train_total=0.4705 link=0.4397 drift=0.2938 traj=0.0284 | val=0.4647 | batches=11
+Training:   9%|▉         | 9/95 [06:04<58:48, 41.03s/it]Epoch 0015/100 | train_total=0.4631 link=0.4334 drift=0.2832 traj=0.0282 | val=0.4608 | batches=11
+Training:  11%|█         | 10/95 [06:47<58:48, 41.51s/it]Epoch 0016/100 | train_total=0.4522 link=0.4236 drift=0.2719 traj=0.0280 | val=0.4480 | batches=11
+Training:  12%|█▏        | 11/95 [07:26<57:21, 40.96s/it]Epoch 0017/100 | train_total=0.4427 link=0.4150 drift=0.2635 traj=0.0279 | val=0.4363 | batches=11
+Training:  13%|█▎        | 12/95 [08:06<56:17, 40.69s/it]Epoch 0018/100 | train_total=0.4229 link=0.3958 drift=0.2578 traj=0.0277 | val=0.4056 | batches=11
+Training:  14%|█▎        | 13/95 [08:48<56:05, 41.04s/it]Epoch 0019/100 | train_total=0.3899 link=0.3625 drift=0.2600 traj=0.0277 | val=0.3684 | batches=11
+Training:  15%|█▍        | 14/95 [09:26<54:02, 40.03s/it]Epoch 0020/100 | train_total=0.3341 link=0.3035 drift=0.2925 traj=0.0282 | val=0.3247 | batches=11
+Training:  16%|█▌        | 15/95 [10:06<53:16, 39.96s/it]Epoch 0021/100 | train_total=0.3086 link=0.2701 drift=0.3709 traj=0.0295 | val=0.3018 | batches=11
+Training:  17%|█▋        | 16/95 [10:45<52:20, 39.75s/it]Epoch 0022/100 | train_total=0.2945 link=0.2574 drift=0.3567 traj=0.0292 | val=0.2679 | batches=11
+Training:  18%|█▊        | 17/95 [11:25<51:39, 39.73s/it]Epoch 0023/100 | train_total=0.2820 link=0.2491 drift=0.3144 traj=0.0285 | val=0.2749 | batches=11
+Training:  19%|█▉        | 18/95 [12:06<51:35, 40.20s/it]Epoch 0024/100 | train_total=0.2747 link=0.2432 drift=0.3008 traj=0.0283 | val=0.2809 | batches=11
+Training:  20%|██        | 19/95 [12:46<51:00, 40.26s/it]Epoch 0025/100 | train_total=0.2640 link=0.2331 drift=0.2944 traj=0.0282 | val=0.2710 | batches=11
+Training:  21%|██        | 20/95 [13:28<50:42, 40.57s/it]Epoch 0026/100 | train_total=0.2576 link=0.2271 drift=0.2917 traj=0.0281 | val=0.2389 | batches=11
+Training:  22%|██▏       | 21/95 [14:06<49:17, 39.96s/it]Epoch 0027/100 | train_total=0.2553 link=0.2254 drift=0.2848 traj=0.0280 | val=0.2562 | batches=11
+Training:  23%|██▎       | 22/95 [14:46<48:31, 39.89s/it]Epoch 0028/100 | train_total=0.2489 link=0.2199 drift=0.2767 traj=0.0278 | val=0.2454 | batches=11
+Training:  24%|██▍       | 23/95 [15:25<47:33, 39.64s/it]Epoch 0029/100 | train_total=0.2409 link=0.2123 drift=0.2727 traj=0.0277 | val=0.2364 | batches=11
+Training:  25%|██▌       | 24/95 [16:05<47:10, 39.87s/it]Epoch 0030/100 | train_total=0.2335 link=0.2051 drift=0.2704 traj=0.0277 | val=0.2258 | batches=11
+Training:  26%|██▋       | 25/95 [16:45<46:19, 39.70s/it]Epoch 0031/100 | train_total=0.2314 link=0.2031 drift=0.2692 traj=0.0276 | val=0.2367 | batches=11
+Training:  27%|██▋       | 26/95 [17:23<45:21, 39.44s/it]Epoch 0032/100 | train_total=0.2372 link=0.2093 drift=0.2647 traj=0.0276 | val=0.2319 | batches=11
+Training:  28%|██▊       | 27/95 [18:03<44:42, 39.45s/it]Epoch 0033/100 | train_total=0.2313 link=0.2034 drift=0.2656 traj=0.0275 | val=0.2431 | batches=11
+Training:  29%|██▉       | 28/95 [18:42<43:59, 39.40s/it]Epoch 0034/100 | train_total=0.2298 link=0.2020 drift=0.2639 traj=0.0275 | val=0.2207 | batches=11
+Training:  31%|███       | 29/95 [19:21<43:14, 39.32s/it]Epoch 0035/100 | train_total=0.2238 link=0.1961 drift=0.2634 traj=0.0275 | val=0.2167 | batches=11
+Training:  32%|███▏      | 30/95 [19:59<42:06, 38.87s/it]Epoch 0036/100 | train_total=0.2296 link=0.2020 drift=0.2625 traj=0.0274 | val=0.2218 | batches=11
+Training:  33%|███▎      | 31/95 [20:38<41:18, 38.72s/it]Epoch 0037/100 | train_total=0.2182 link=0.1906 drift=0.2621 traj=0.0274 | val=0.2270 | batches=11
+Training:  34%|███▎      | 32/95 [21:17<40:53, 38.94s/it]Epoch 0038/100 | train_total=0.2184 link=0.1906 drift=0.2639 traj=0.0274 | val=0.2220 | batches=11
+Training:  35%|███▍      | 33/95 [21:59<41:07, 39.81s/it]Epoch 0039/100 | train_total=0.2178 link=0.1902 drift=0.2627 traj=0.0274 | val=0.2324 | batches=11
+Training:  36%|███▌      | 34/95 [22:39<40:28, 39.81s/it]Epoch 0040/100 | train_total=0.2220 link=0.1949 drift=0.2565 traj=0.0273 | val=0.2331 | batches=11
+Training:  37%|███▋      | 35/95 [23:18<39:47, 39.80s/it]Epoch 0041/100 | train_total=0.2132 link=0.1860 drift=0.2582 traj=0.0273 | val=0.2223 | batches=11
+Training:  38%|███▊      | 36/95 [23:59<39:18, 39.97s/it]Epoch 0042/100 | train_total=0.2073 link=0.1799 drift=0.2604 traj=0.0273 | val=0.2375 | batches=11
+Training:  39%|███▉      | 37/95 [24:38<38:27, 39.79s/it]Epoch 0043/100 | train_total=0.2185 link=0.1911 drift=0.2601 traj=0.0273 | val=0.2109 | batches=11
+Training:  40%|████      | 38/95 [25:19<37:59, 40.00s/it]Epoch 0044/100 | train_total=0.2164 link=0.1890 drift=0.2608 traj=0.0273 | val=0.1980 | batches=11
+Training:  41%|████      | 39/95 [25:59<37:31, 40.21s/it]Epoch 0045/100 | train_total=0.2139 link=0.1868 drift=0.2576 traj=0.0272 | val=0.2606 | batches=11
+Training:  42%|████▏     | 40/95 [26:40<36:50, 40.19s/it]Epoch 0046/100 | train_total=0.2126 link=0.1855 drift=0.2578 traj=0.0272 | val=0.2108 | batches=11
+Training:  43%|████▎     | 41/95 [27:19<35:52, 39.85s/it]Epoch 0047/100 | train_total=0.2155 link=0.1885 drift=0.2558 traj=0.0272 | val=0.2397 | batches=11
+Training:  44%|████▍     | 42/95 [27:59<35:28, 40.15s/it]Epoch 0048/100 | train_total=0.2082 link=0.1809 drift=0.2595 traj=0.0272 | val=0.2307 | batches=11
+Training:  45%|████▌     | 43/95 [28:41<35:10, 40.59s/it]Epoch 0049/100 | train_total=0.2108 link=0.1839 drift=0.2559 traj=0.0271 | val=0.2196 | batches=11
+Training:  46%|████▋     | 44/95 [29:22<34:30, 40.59s/it]Epoch 0050/100 | train_total=0.2129 link=0.1860 drift=0.2550 traj=0.0271 | val=0.2058 | batches=11
+Training:  47%|████▋     | 45/95 [30:02<33:39, 40.39s/it]Epoch 0051/100 | train_total=0.2071 link=0.1803 drift=0.2542 traj=0.0271 | val=0.2184 | batches=11
+Training:  48%|████▊     | 46/95 [30:42<32:54, 40.30s/it]Epoch 0052/100 | train_total=0.2087 link=0.1821 drift=0.2526 traj=0.0270 | val=0.2097 | batches=11
+Training:  49%|████▉     | 47/95 [31:23<32:28, 40.60s/it]Epoch 0053/100 | train_total=0.2119 link=0.1851 drift=0.2543 traj=0.0271 | val=0.2327 | batches=11
+Training:  51%|█████     | 48/95 [32:04<31:49, 40.63s/it]Epoch 0054/100 | train_total=0.2107 link=0.1841 drift=0.2524 traj=0.0270 | val=0.2143 | batches=11
+Training:  52%|█████▏    | 49/95 [32:44<31:08, 40.62s/it]Epoch 0055/100 | train_total=0.2078 link=0.1814 drift=0.2515 traj=0.0270 | val=0.2292 | batches=11
+Training:  53%|█████▎    | 50/95 [33:23<30:06, 40.15s/it]Epoch 0056/100 | train_total=0.2037 link=0.1770 drift=0.2534 traj=0.0270 | val=0.2240 | batches=11
+Training:  54%|█████▎    | 51/95 [34:05<29:46, 40.60s/it]Epoch 0057/100 | train_total=0.2058 link=0.1792 drift=0.2530 traj=0.0270 | val=0.2346 | batches=11
+Training:  55%|█████▍    | 52/95 [34:47<29:21, 40.97s/it]Epoch 0058/100 | train_total=0.2108 link=0.1844 drift=0.2508 traj=0.0269 | val=0.2118 | batches=11
+Training:  56%|█████▌    | 53/95 [35:26<28:14, 40.35s/it]Epoch 0059/100 | train_total=0.2076 link=0.1809 drift=0.2535 traj=0.0270 | val=0.2325 | batches=11
+Training:  57%|█████▋    | 54/95 [36:05<27:25, 40.13s/it]Epoch 0060/100 | train_total=0.2047 link=0.1783 drift=0.2506 traj=0.0269 | val=0.2016 | batches=11
+Training:  58%|█████▊    | 55/95 [36:46<26:48, 40.22s/it]Epoch 0061/100 | train_total=0.2029 link=0.1765 drift=0.2514 traj=0.0269 | val=0.2025 | batches=11
+Training:  59%|█████▉    | 56/95 [37:26<26:04, 40.13s/it]Epoch 0062/100 | train_total=0.1994 link=0.1729 drift=0.2509 traj=0.0269 | val=0.2228 | batches=11
+Training:  60%|██████    | 57/95 [38:05<25:13, 39.83s/it]Epoch 0063/100 | train_total=0.2110 link=0.1846 drift=0.2506 traj=0.0269 | val=0.2202 | batches=11
+Training:  61%|██████    | 58/95 [38:45<24:34, 39.84s/it]Epoch 0064/100 | train_total=0.2046 link=0.1782 drift=0.2508 traj=0.0269 | val=0.2064 | batches=11
+Training:  62%|██████▏   | 59/95 [39:24<23:53, 39.82s/it]Epoch 0065/100 | train_total=0.2015 link=0.1753 drift=0.2487 traj=0.0268 | val=0.2267 | batches=11
+Training:  63%|██████▎   | 60/95 [40:04<23:07, 39.65s/it]Epoch 0066/100 | train_total=0.2067 link=0.1804 drift=0.2496 traj=0.0268 | val=0.2151 | batches=11
+Training:  64%|██████▍   | 61/95 [40:43<22:27, 39.63s/it]Epoch 0067/100 | train_total=0.2144 link=0.1882 drift=0.2491 traj=0.0268 | val=0.2132 | batches=11
+Training:  65%|██████▌   | 62/95 [41:24<22:02, 40.07s/it]Epoch 0068/100 | train_total=0.2014 link=0.1750 drift=0.2505 traj=0.0269 | val=0.2355 | batches=11
+Training:  66%|██████▋   | 63/95 [42:05<21:27, 40.23s/it]Epoch 0069/100 | train_total=0.2078 link=0.1815 drift=0.2496 traj=0.0268 | val=0.2127 | batches=11
+Training:  67%|██████▋   | 64/95 [42:45<20:44, 40.13s/it]Epoch 0070/100 | train_total=0.2039 link=0.1776 drift=0.2494 traj=0.0268 | val=0.2264 | batches=11
+Training:  68%|██████▊   | 65/95 [43:26<20:16, 40.55s/it]Epoch 0071/100 | train_total=0.2003 link=0.1740 drift=0.2502 traj=0.0268 | val=0.2086 | batches=11
+Training:  69%|██████▉   | 66/95 [44:08<19:46, 40.92s/it]Epoch 0072/100 | train_total=0.2097 link=0.1835 drift=0.2485 traj=0.0268 | val=0.2255 | batches=11
+Training:  71%|███████   | 67/95 [44:50<19:15, 41.27s/it]Epoch 0073/100 | train_total=0.1999 link=0.1737 drift=0.2489 traj=0.0268 | val=0.2277 | batches=11
+Training:  72%|███████▏  | 68/95 [45:31<18:30, 41.13s/it]Epoch 0074/100 | train_total=0.2016 link=0.1755 drift=0.2476 traj=0.0267 | val=0.2321 | batches=11
+Training:  73%|███████▎  | 69/95 [46:10<17:30, 40.39s/it]Epoch 0075/100 | train_total=0.2054 link=0.1794 drift=0.2468 traj=0.0267 | val=0.2225 | batches=11
+Training:  74%|███████▎  | 70/95 [46:50<16:46, 40.25s/it]Epoch 0076/100 | train_total=0.1950 link=0.1691 drift=0.2462 traj=0.0267 | val=0.2295 | batches=11
+Training:  75%|███████▍  | 71/95 [47:31<16:13, 40.56s/it]Epoch 0077/100 | train_total=0.2035 link=0.1773 drift=0.2479 traj=0.0267 | val=0.2113 | batches=11
+Training:  76%|███████▌  | 72/95 [48:11<15:26, 40.29s/it]Epoch 0078/100 | train_total=0.2057 link=0.1797 drift=0.2470 traj=0.0267 | val=0.2084 | batches=11
+Training:  77%|███████▋  | 73/95 [48:50<14:41, 40.06s/it]Epoch 0079/100 | train_total=0.1974 link=0.1713 drift=0.2475 traj=0.0267 | val=0.2135 | batches=11
+Training:  78%|███████▊  | 74/95 [49:29<13:56, 39.82s/it]Epoch 0080/100 | train_total=0.2062 link=0.1802 drift=0.2473 traj=0.0267 | val=0.2270 | batches=11
+Training:  79%|███████▉  | 75/95 [50:07<13:00, 39.04s/it]Epoch 0081/100 | train_total=0.2025 link=0.1765 drift=0.2464 traj=0.0267 | val=0.2241 | batches=11
+Training:  80%|████████  | 76/95 [50:46<12:24, 39.20s/it]Epoch 0082/100 | train_total=0.2019 link=0.1758 drift=0.2483 traj=0.0267 | val=0.2266 | batches=11
+Training:  81%|████████  | 77/95 [51:27<11:55, 39.74s/it]Epoch 0083/100 | train_total=0.2023 link=0.1762 drift=0.2475 traj=0.0267 | val=0.2281 | batches=11
+Training:  82%|████████▏ | 78/95 [52:06<11:11, 39.53s/it]Epoch 0084/100 | train_total=0.1978 link=0.1717 drift=0.2471 traj=0.0267 | val=0.2210 | batches=11
+Training:  83%|████████▎ | 79/95 [52:45<10:26, 39.19s/it]Epoch 0085/100 | train_total=0.2024 link=0.1764 drift=0.2468 traj=0.0267 | val=0.2052 | batches=11
+Training:  84%|████████▍ | 80/95 [53:26<09:56, 39.73s/it]Epoch 0086/100 | train_total=0.1995 link=0.1735 drift=0.2463 traj=0.0267 | val=0.2219 | batches=11
+Training:  85%|████████▌ | 81/95 [54:07<09:24, 40.34s/it]Epoch 0087/100 | train_total=0.2010 link=0.1750 drift=0.2462 traj=0.0267 | val=0.2218 | batches=11
+Training:  86%|████████▋ | 82/95 [54:46<08:39, 39.98s/it]Epoch 0088/100 | train_total=0.1955 link=0.1694 drift=0.2477 traj=0.0267 | val=0.2090 | batches=11
+Training:  87%|████████▋ | 83/95 [55:28<08:03, 40.33s/it]Epoch 0089/100 | train_total=0.1952 link=0.1692 drift=0.2470 traj=0.0267 | val=0.2188 | batches=11
+Training:  88%|████████▊ | 84/95 [56:07<07:20, 40.08s/it]Epoch 0090/100 | train_total=0.2003 link=0.1743 drift=0.2467 traj=0.0267 | val=0.2194 | batches=11
+Training:  89%|████████▉ | 85/95 [56:46<06:36, 39.67s/it]Epoch 0091/100 | train_total=0.1992 link=0.1731 drift=0.2471 traj=0.0267 | val=0.2110 | batches=11
+Training:  91%|█████████ | 86/95 [57:25<05:55, 39.50s/it]Epoch 0092/100 | train_total=0.1969 link=0.1709 drift=0.2470 traj=0.0267 | val=0.2005 | batches=11
+Training:  92%|█████████▏| 87/95 [58:06<05:19, 39.91s/it]Epoch 0093/100 | train_total=0.1969 link=0.1708 drift=0.2469 traj=0.0267 | val=0.2072 | batches=11
+Training:  93%|█████████▎| 88/95 [58:47<04:41, 40.15s/it]Epoch 0094/100 | train_total=0.2039 link=0.1779 drift=0.2471 traj=0.0267 | val=0.2227 | batches=11
+Training:  94%|█████████▎| 89/95 [59:26<04:00, 40.01s/it]Epoch 0095/100 | train_total=0.1973 link=0.1713 drift=0.2466 traj=0.0267 | val=0.1954 | batches=11
+Training:  95%|█████████▍| 90/95 [1:00:07<03:21, 40.32s/it]Epoch 0096/100 | train_total=0.2017 link=0.1758 drift=0.2463 traj=0.0267 | val=0.2250 | batches=11
+Training:  96%|█████████▌| 91/95 [1:00:46<02:39, 39.84s/it]Epoch 0097/100 | train_total=0.2006 link=0.1747 drift=0.2463 traj=0.0267 | val=0.2067 | batches=11
+Training:  97%|█████████▋| 92/95 [1:01:24<01:58, 39.43s/it]Epoch 0098/100 | train_total=0.2038 link=0.1778 drift=0.2467 traj=0.0267 | val=0.2257 | batches=11
+Training:  98%|█████████▊| 93/95 [1:02:04<01:19, 39.53s/it]Epoch 0099/100 | train_total=0.2060 link=0.1800 drift=0.2464 traj=0.0267 | val=0.2215 | batches=11
+Training:  99%|█████████▉| 94/95 [1:02:43<00:39, 39.21s/it]Epoch 0100/100 | train_total=0.1934 link=0.1675 drift=0.2454 traj=0.0266 | val=0.2174 | batches=11
+Training: 100%|██████████| 95/95 [1:03:23<00:00, 39.65s/it]Training: 100%|██████████| 95/95 [1:03:23<00:00, 40.04s/it]
+Finished Hetionet training for 95 epochs

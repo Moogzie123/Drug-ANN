@@ -4,44 +4,38 @@ import torch
 import torch.nn.functional as F
 
 
-def sample_negative_edges(
-    num_src: int, num_dst: int, num_samples: int, device: torch.device
-) -> torch.Tensor:
-    src = torch.randint(0, num_src, (num_samples,), device=device)
-    dst = torch.randint(0, num_dst, (num_samples,), device=device)
-    return torch.stack([src, dst], dim=0)
-
-
 def compute_total_loss(
     model_outputs: Dict[str, torch.Tensor],
-    disease_latent: torch.Tensor,
+    edge_labels: torch.Tensor,
     lambda_drift: float = 0.1,
     lambda_traj_reg: float = 0.05,
 ) -> Dict[str, torch.Tensor]:
-    logits_pos = model_outputs["logits"]
-    edge_index = model_outputs["edge_index"]
-    drug_final = model_outputs["drug_final"]
-    traj = model_outputs["drug_traj"]
+    """
+    Args:
+        model_outputs: dict returned by HGTSDEModel.forward()
+        edge_labels: (N,) float tensor — 1 for positive pairs, 0 for negatives
+                     provided by LinkNeighborLoader neg sampling
+        lambda_drift: weight for Schrodinger Bridge drift-matching term
+        lambda_traj_reg: weight for SDE trajectory smoothness regulariser
+    """
+    logits = model_outputs["logits"]          # (N,)
+    drug_final = model_outputs["drug_final"]   # (B_drug, D)
+    drug_init = model_outputs["drug_init"]     # (B_drug, D)
+    traj = model_outputs["drug_traj"]          # (T+1, B_drug, D)
 
-    num_neg = edge_index.size(1)
-    neg_edge_index = sample_negative_edges(
-        num_src=drug_final.size(0),
-        num_dst=disease_latent.size(0),
-        num_samples=num_neg,
-        device=drug_final.device,
-    )
-    logits_neg = model_outputs["z_dict"]["drug"][neg_edge_index[0]]
-    logits_neg = torch.cat([logits_neg, disease_latent[neg_edge_index[1]]], dim=-1)
+    # --- 1. Link-prediction BCE (pos + neg edges from loader) ---
+    link_loss = F.binary_cross_entropy_with_logits(logits, edge_labels.float())
 
-    pos_labels = torch.ones_like(logits_pos)
-    neg_scores = (logits_neg[:, : drug_final.size(1)] * logits_neg[:, drug_final.size(1) :]).sum(-1)
-    neg_labels = torch.zeros_like(neg_scores)
-    link_loss = F.binary_cross_entropy_with_logits(logits_pos, pos_labels)
-    link_loss = link_loss + F.binary_cross_entropy_with_logits(neg_scores, neg_labels)
+    # --- 2. Schrodinger Bridge drift-matching ---
+    # Penalise the SDE for not converging: final state should be close to a
+    # "target" direction.  We use the squared L2 between final and initial
+    # drug embedding as a surrogate for the KL term in the entropic OT objective.
+    # This encourages non-trivial transport without imposing a fixed target.
+    drift_match = F.mse_loss(drug_final, drug_init.detach())
 
-    drift_target = model_outputs["z_dict"]["drug"] - drug_final
-    drift_match = F.mse_loss(drift_target, torch.zeros_like(drift_target))
-
+    # --- 3. Trajectory smoothness (latent regularisation) ---
+    # Penalise large jumps along the SDE path — acts as a Schrodinger Bridge
+    # kinetic-energy / path-entropy regulariser.
     traj_reg = ((traj[1:] - traj[:-1]) ** 2).mean()
 
     total = link_loss + lambda_drift * drift_match + lambda_traj_reg * traj_reg

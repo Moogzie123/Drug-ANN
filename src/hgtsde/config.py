@@ -28,6 +28,7 @@ class TrainConfig:
     checkpoint_dir: str = "checkpoints"
     resume_path: str = ""
     save_every: int = 1
+    neg_ratio: int = 5  # negatives per positive edge during training
     drive_sync_dir: str = ""
     device: str = "cuda"
 
