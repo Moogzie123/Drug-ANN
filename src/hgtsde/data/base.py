@@ -17,4 +17,6 @@ def save_heterodata(data: HeteroData, path: Path) -> None:
 def load_heterodata(path: Path) -> Optional[HeteroData]:
     if not path.exists():
         return None
-    return torch.load(path, map_location="cpu")
+    # PyTorch 2.6 defaults to weights_only=True, which breaks loading
+    # serialized torch_geometric HeteroData objects.
+    return torch.load(path, map_location="cpu", weights_only=False)

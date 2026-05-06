@@ -19,13 +19,28 @@ class CheckpointManager:
         target = self.drive_sync_dir / checkpoint_path.name
         shutil.copy2(checkpoint_path, target)
 
-    def save(self, epoch, model, optimizer, scaler, best_loss: float, is_best: bool = False) -> Path:
+    def save(
+        self,
+        epoch: int,
+        model,
+        optimizer,
+        scaler,
+        best_loss: float,
+        train_loss: float = 0.0,
+        link_loss: float = 0.0,
+        is_best: bool = False,
+    ) -> Path:
         payload = {
             "epoch": epoch,
             "model_state": model.state_dict(),
             "optimizer_state": optimizer.state_dict(),
             "scaler_state": scaler.state_dict(),
+            # legacy key kept for backward compat
             "best_loss": best_loss,
+            # explicit metric keys used by evaluate.py and the user
+            "best_metric": best_loss,
+            "train_loss": train_loss,
+            "link_loss": link_loss,
         }
         latest_path = self.ckpt_dir / "latest.pt"
         torch.save(payload, latest_path)
@@ -46,7 +61,7 @@ class CheckpointManager:
     ) -> Tuple[int, float]:
         if not path.exists():
             raise FileNotFoundError(f"Checkpoint does not exist: {path}")
-        ckpt = torch.load(path, map_location=map_location)
+        ckpt = torch.load(path, map_location=map_location, weights_only=False)
         model.load_state_dict(ckpt["model_state"])
         optimizer.load_state_dict(ckpt["optimizer_state"])
         scaler.load_state_dict(ckpt.get("scaler_state", {}))
