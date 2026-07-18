@@ -8,6 +8,32 @@ NeurIPS 2026 HGT-SDE results.
 This phase is forensic recovery and reproducibility work. It is not a redesign,
 optimization, framework expansion, or cleanup project.
 
+## Private recovery branch artifacts
+
+Codex should not have to reverse-engineer the entire project from prior
+conversation context. Keep the following artifacts in this private recovery
+branch only:
+
+- `research_archive/neurips_submission_2026.pdf`
+- `research_archive/supplementary_material_clean.zip`
+- `research_archive/submitted_results.yaml`
+- `research_archive/README.md`
+
+Do not necessarily include these artifacts in any eventual public BridgeRx
+repository.
+
+Preserve the existing project artifacts:
+
+- `Untitled1.ipynb`
+- `data/splits/`
+- `data/processed/`
+- `results/`
+- `checkpoints/`
+- `src/hgtsde/`
+
+Do not add API keys, GitHub tokens, Google Drive credentials, or any other
+secrets. GitHub access should come through the authorized connector.
+
 ## Ground-truth submitted results
 
 HGT-only:
@@ -91,3 +117,69 @@ Create:
 - `docs/recovery/stale_vs_verified_code.md`
 - `docs/recovery/blocking_unknowns.md`
 - `docs/recovery/final_run_manifest.yaml`
+
+## First audit prompt
+
+Read `AGENTS.md` before doing anything else.
+
+Audit this repository to determine how the submitted HGT-SDE experiments were
+actually produced.
+
+This is an inspection-only task. Do not modify files, run training, delete
+artifacts, or refactor code.
+
+Inspect:
+
+1. `Untitled1.ipynb`
+2. `src/hgtsde/`
+3. configs and scripts
+4. `data/splits/`
+5. `results/`
+6. `checkpoints/`
+7. `research_archive/neurips_submission_2026.pdf`
+8. `research_archive/supplementary_material_clean.zip`
+9. `research_archive/submitted_results.yaml`
+10. git history relevant to the cold-start leakage audit and final model runs
+
+Identify, separately for:
+
+- HGT-only
+- HGT-SDE without bridge prior
+- HGT-SDE full
+
+the most likely:
+
+- implementation location
+- notebook cell IDs
+- configuration
+- split files
+- checkpoint
+- result output
+- model seed
+- split seed
+- batch size
+- SDE step count
+- trajectory sample count
+- evaluation procedure
+
+Do not infer missing facts as certain. Label each finding as:
+
+- verified
+- probable
+- conflicting
+- unknown
+
+Specifically compare the packaged `src/hgtsde` implementation against the
+implementation described in the submitted paper. Flag architecture, splitting,
+message-passing, negative-sampling, evaluation, and hyperparameter mismatches.
+
+Return:
+
+1. Artifact inventory
+2. Candidate lineage for each submitted result
+3. Stale versus likely verified code
+4. Contradictions
+5. Blocking unknowns
+6. Recommended next bounded task
+
+Include exact file paths and notebook cell identifiers.
