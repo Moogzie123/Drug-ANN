@@ -12,7 +12,7 @@ Status labels: verified, probable, conflicting, stale, missing, unknown.
 | Pair-context representation | paper HGT-SDE method | cells `e11aa190`, `4f587563`, `9a79297e` | full and no-prior checkpoint tensor shapes | verified | Packaged `src/hgtsde` link MLP is a simpler scaffold and does not match submitted implementation. |
 | Learned neural drift | paper HGT-SDE method | cells `e11aa190`, `4f587563`, `9a79297e` | full/no-prior checkpoint SDE tensors | verified | None. |
 | Learned diffusion | paper HGT-SDE method | cells `e11aa190`, `4f587563`, `9a79297e` | full/no-prior checkpoint SDE tensors | verified | None. |
-| Brownian-bridge drift | paper full HGT-SDE method | cell `e11aa190`; absent by design in `4f587563` | full checkpoint `results/hgt_sde_best.pt` | verified | Matched no-bridge checkpoint is missing, so the no-bridge artifact cannot be fingerprinted. |
+| Brownian-bridge drift | paper full HGT-SDE method | cell `e11aa190`; absent by design in `4f587563` | full checkpoint `results/hgt_sde_best.pt` | verified/unknown | Cell `e11aa190` verifies application of the algebraic, parameter-free Brownian bridge drift. The recovered full checkpoint is architecturally compatible with that cell, but the bridge term itself is not fingerprintable from checkpoint keys or tensor shapes alone. |
 | Endpoint regularization | paper/supplement objective | cell `e11aa190` | full checkpoint/result | probable | Exact contribution cannot be independently reproduced without training state. |
 | Path-energy regularization | paper/supplement objective | cell `e11aa190` | full checkpoint/result | probable | Exact contribution cannot be independently reproduced without training state. |
 | Batch sizes | submitted results manifest/paper table | cells `57d7df35`, `9a79297e`, `e11aa190`, `4f587563` | notebook source | verified | HGT-only `512`; original unmatched no-prior `256`; full and matched no-bridge `2048`. |
@@ -22,8 +22,8 @@ Status labels: verified, probable, conflicting, stale, missing, unknown.
 | Checkpoint selection | supplement training description | cells `57d7df35`, `9a79297e`, `e11aa190`, `4f587563` | notebook source | verified | Checkpoints selected by validation AUROC while AUPRC is the main reported improvement. |
 | AUROC/AUPRC | paper results table; `submitted_results.yaml` | cells `57d7df35`, `4f587563`, `9eeb52a3`, `1f41e5c1` | result JSONs and notebook outputs | verified/conflicting | Full and HGT-only archived; submitted matched no-bridge appears only as notebook output, not recovered raw JSON/checkpoint. |
 | MRR/Hits@K | paper/supplement metrics | cells `57d7df35`, `9a79297e`, `e11aa190`, `4f587563` | result JSONs | verified | These are custom sampled per-disease retrieval metrics, not standard filtered KG ranking metrics. |
-| ECE | paper/supplement metrics | SDE evaluation cells | result JSONs | probable | Measured under sampled candidate-prevalence protocol; possible 0.0196 vs 0.0198 discrepancy remains. |
-| Matched no-bridge comparison | paper/submitted table | cells `4f587563`, `9eeb52a3` | notebook output only | conflicting | Implementation/output survive, but checkpoint and raw JSON are missing from archive. |
+| ECE | paper/supplement metrics | SDE evaluation cells | result JSONs and notebook output | conflicting | Original unmatched no-prior archived JSON reports ECE `0.0198`; submitted matched no-bridge notebook output reports ECE `0.0196`; paper/supplement no-bridge ECE may derive from the older run, but that is unresolved inference. |
+| Matched no-bridge comparison | paper/submitted table | cells `4f587563`, `9eeb52a3` | notebook output only | conflicting | Implementation/output survive with AUROC `0.7133`, AUPRC `0.0702`, MRR `0.0578`, Hits@1 `0.0179`, Hits@5 `0.0714`, Hits@10 `0.1310`, ECE `0.0196`; checkpoint and raw JSON are missing from archive. |
 
 ## Required explicit caveats
 
@@ -32,4 +32,4 @@ Status labels: verified, probable, conflicting, stale, missing, unknown.
 - unknown: Internal `torchsde` Euler solver steps are unknown because `torchsde.sdeint(..., method='euler')` is called without `dt`, the notebook environment version is not pinned, and local `torchsde` is unavailable.
 - conflicting: The full JSON writer for `results/hgt_sde_full_cold_start.json` is not present in cell `e11aa190`.
 - missing: Matched no-bridge checkpoint and raw JSON are missing.
-
+- verified/unknown: The full checkpoint confirms shared parameterized architecture, not the parameter-free Brownian bridge term itself.

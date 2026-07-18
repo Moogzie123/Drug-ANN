@@ -12,9 +12,8 @@ Status labels: verified, probable, conflicting, stale, missing, unknown.
 | Unknown evaluation candidate sets | unknown | blocks exact metric regeneration | Candidate negatives are sampled independently in each evaluation and not saved. | Create fixed shared candidate set in corrected benchmark. |
 | Unknown Brownian paths | unknown | blocks exact metric regeneration | SDE trajectories are stochastic and Brownian paths are not persisted. | Add deterministic Brownian seeds/paths in corrected rerun. |
 | Unknown internal solver step count | unknown | does not block next step | Notebook calls `torchsde.sdeint(..., method='euler')` without `dt`; package version is not pinned and local `torchsde` is unavailable. | Document requested states separately from internal solver steps. |
-| Possible ECE discrepancy between 0.0196 and 0.0198 | unknown | blocks exact metric regeneration | Archived original no-prior JSON reports ECE `0.0198`; prior submitted or audit references may mention `0.0196`. | Preserve exact artifact values and flag discrepancy. |
+| Possible ECE discrepancy between 0.0196 and 0.0198 | unknown | blocks exact metric regeneration | Original unmatched no-prior archived JSON reports ECE `0.0198`; submitted matched no-bridge notebook output in cell `4f587563` reports ECE `0.0196`; paper/supplement may report no-bridge ECE `0.0198`. | Preserve exact artifact values; do not collapse the original unmatched and submitted matched no-bridge runs. The paper value may derive from the older run, but that is unresolved inference. |
 
 ## Does not block documentation
 
 These unknowns do not block the documentation-only recovery commit. They block stronger claims such as "independently reproduced," "exact historical rerun," or "fully verified submitted matched no-bridge artifact."
-

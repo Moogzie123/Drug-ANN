@@ -106,14 +106,15 @@ hgt_sde_no_bridge_matched_historical:
   reported_metrics:
     AUROC: 0.7133
     AUPRC: 0.0702
-    MRR: null
-    Hits@1: null
-    Hits@5: null
-    Hits@10: null
-    ECE: null
+    MRR: 0.0578
+    Hits@1: 0.0179
+    Hits@5: 0.0714
+    Hits@10: 0.1310
+    ECE: 0.0196
+  metrics_provenance: verified from notebook cell 4f587563 output, not from a recovered raw JSON or checkpoint
   artifact_status: missing checkpoint and raw JSON; notebook implementation/output verified
   methodological_status: historical proof-of-concept with negative-label leakage, stochastic evaluation, and missing 10-trajectory averaging
-  notes: Do not substitute checkpoints/hgt_sde_no_prior_best.pt; that is the original unmatched no-prior lineage.
+  notes: Do not substitute checkpoints/hgt_sde_no_prior_best.pt; that is the original unmatched no-prior lineage. If paper/supplement no-bridge ECE is 0.0198, it may derive from the older unmatched run, but that remains unresolved inference.
 
 hgt_sde_no_prior_original_unmatched:
   code_location: research_archive/final_colab_notebook.ipynb
@@ -185,4 +186,3 @@ packaged_src_scaffold:
   artifact_status: stale
   methodological_status: not submitted-result implementation
   notes: Packaged scaffold does not match notebook architecture or submitted hyperparameters.
-

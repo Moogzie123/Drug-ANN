@@ -30,7 +30,8 @@ Status labels: verified, probable, conflicting, stale, missing, unknown.
 
 - verified: Implementation location is cell `4f587563`.
 - verified: Configuration includes `HIDDEN_DIM = 128`, `LATENT_DIM = 128`, two layers, four heads, dropout `0.2`, batch size `2048`, learning rate `5e-4`, negative ratio `5`, `SDE_STEPS = 32`.
-- verified: Notebook output reports matched no-bridge AUROC `0.7133`, AUPRC `0.0702`.
+- verified: Notebook output reports matched no-bridge AUROC `0.7133`, AUPRC `0.0702`, MRR `0.0578`, Hits@1 `0.0179`, Hits@5 `0.0714`, Hits@10 `0.1310`, ECE `0.0196`.
+- verified: These matched metrics are verified from notebook cell `4f587563` output, not from a recovered raw JSON or checkpoint.
 - missing: Expected checkpoint `checkpoints/hgt_sde_no_prior_matched_fullconfig_best.pt` is not in the backup archive.
 - missing: Expected raw result `results/hgt_sde_no_prior_matched_fullconfig_cold_start.json` is not in the backup archive.
 - required treatment: Never substitute the original unmatched no-prior checkpoint for this entry.
@@ -42,5 +43,4 @@ Status labels: verified, probable, conflicting, stale, missing, unknown.
 - verified: Recovered checkpoint is `research_archive/hgt_sde_full_backup.zip:results/hgt_sde_best.pt`.
 - verified: Recovered result is `research_archive/hgt_sde_full_backup.zip:results/hgt_sde_full_cold_start.json`, reporting AUROC `0.7315`, AUPRC `0.1245`.
 - conflicting: Cell `e11aa190` contains the architecture and checkpoint writer but ends after interrupted execution and does not contain the final test block or JSON writer.
-- probable: The recovered full checkpoint matches the claimed notebook architecture, but the historical result writer remains unresolved.
-
+- probable: The recovered full checkpoint matches the claimed notebook parameterized architecture, but the Brownian bridge drift is algebraic and parameter-free, so the bridge term itself is not fingerprintable from checkpoint keys or tensor shapes. The historical result writer remains unresolved.

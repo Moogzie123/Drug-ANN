@@ -20,6 +20,8 @@ Status labels: verified, probable, conflicting, stale, missing, unknown.
 
 These files are members of `research_archive/hgt_sde_full_backup.zip`. They were checksummed in place without extracting large artifacts into tracked paths.
 
+Paths formatted as `archive.zip:member/path` are virtual archive-member identifiers. They require extraction or a custom archive verifier and cannot be passed directly to standard `sha256sum`/`shasum` as filesystem paths.
+
 | Member | SHA-256 | Size bytes | Associated experiment | Status | Public repo? |
 |---|---:|---:|---|---|---|
 | `results/final_results_table.json` | `0578a5c402f5cbccdb36ff2081a6499a6ed9a9354a80832a72b25a172db95643` | 534 | Historical final table, older no-prior | conflicting | no |
@@ -49,4 +51,3 @@ These files are members of `research_archive/hgt_sde_full_backup.zip`. They were
 |---|---|---|---|---|
 | Matched no-bridge checkpoint | `checkpoints/hgt_sde_no_prior_matched_fullconfig_best.pt` | Submitted matched no-bridge | missing | no |
 | Matched no-bridge raw JSON | `results/hgt_sde_no_prior_matched_fullconfig_cold_start.json` | Submitted matched no-bridge | missing | no |
-
