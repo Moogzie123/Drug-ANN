@@ -1,0 +1,23 @@
+submitted_results:
+  hgt_only:
+    auroc: 0.7184
+    auprc: 0.0710
+
+  hgt_sde_without_bridge_prior:
+    auroc: 0.7133
+    auprc: 0.0702
+    batch_size: 2048
+    sde_integration_steps: 32
+    trajectory_samples_per_pair: 10
+
+  hgt_sde_full:
+    auroc: 0.7315
+    auprc: 0.1245
+    batch_size: 2048
+    sde_integration_steps: 32
+    trajectory_samples_per_pair: 10
+
+notes:
+  - These metrics are evidence to trace, not targets to force through code changes.
+  - The full and no-bridge SDE comparison must use matched SDE-specific settings.
+  - The only intended architectural difference in that comparison is removal of the Brownian-bridge drift term.
