@@ -1,0 +1,188 @@
+hgt_only_historical:
+  code_location: research_archive/final_colab_notebook.ipynb
+  notebook_cell_id: 57d7df35
+  checkpoint_path: research_archive/hgt_sde_full_backup.zip:results/hgt_only_best.pt
+  checkpoint_sha256: 22eae8c73dc08a31748f4759ed26fb2ecef37a4178234fe995aaa505c03bf5e9
+  result_path: research_archive/hgt_sde_full_backup.zip:results/hgt_only_cold_start.json
+  graph_path: research_archive/hgt_sde_full_backup.zip:data/processed/hetionet_hgt_graph.pt
+  split_paths:
+    train: research_archive/hgt_sde_full_backup.zip:data/splits/train_edges.pt
+    validation: research_archive/hgt_sde_full_backup.zip:data/splits/val_edges.pt
+    test: research_archive/hgt_sde_full_backup.zip:data/splits/test_edges.pt
+    treatment: research_archive/hgt_sde_full_backup.zip:data/splits/treatment_edges.pt
+  split_seed: 42
+  model_seed: null
+  hidden_dim: 128
+  latent_dim: null
+  layers: 2
+  heads: 4
+  dropout: 0.2
+  batch_size: 512
+  learning_rate: 0.0005
+  negative_ratio: 5
+  sde_steps_configured: null
+  requested_time_states: null
+  internal_solver_steps: null
+  trajectory_samples: null
+  solver: null
+  checkpoint_metric: AUROC
+  reported_metrics:
+    AUROC: 0.7184
+    AUPRC: 0.071
+    MRR: 0.0742
+    Hits@10: 0.1845
+  artifact_status: verified
+  methodological_status: historical proof-of-concept with negative-label leakage and unfiltered HGT-only negatives
+  notes: HGT-only training negatives are sampled across all diseases and are not filtered against known positives.
+
+hgt_sde_full_historical:
+  code_location: research_archive/final_colab_notebook.ipynb
+  notebook_cell_id: e11aa190
+  checkpoint_path: research_archive/hgt_sde_full_backup.zip:results/hgt_sde_best.pt
+  checkpoint_sha256: 58db543a61ee882848bc688d22472c1dddbb0b24f82a821f266e34e3d7f534ca
+  result_path: research_archive/hgt_sde_full_backup.zip:results/hgt_sde_full_cold_start.json
+  graph_path: research_archive/hgt_sde_full_backup.zip:data/processed/hetionet_hgt_graph.pt
+  split_paths:
+    train: research_archive/hgt_sde_full_backup.zip:data/splits/train_edges.pt
+    validation: research_archive/hgt_sde_full_backup.zip:data/splits/val_edges.pt
+    test: research_archive/hgt_sde_full_backup.zip:data/splits/test_edges.pt
+    treatment: research_archive/hgt_sde_full_backup.zip:data/splits/treatment_edges.pt
+  split_seed: 42
+  model_seed: null
+  hidden_dim: 128
+  latent_dim: 128
+  layers: 2
+  heads: 4
+  dropout: 0.2
+  batch_size: 2048
+  learning_rate: 0.0005
+  negative_ratio: 5
+  sde_steps_configured: 32
+  requested_time_states: 33
+  internal_solver_steps: null
+  trajectory_samples: 1
+  solver: euler
+  checkpoint_metric: AUROC
+  reported_metrics:
+    AUROC: 0.7315
+    AUPRC: 0.1245
+    MRR: 0.075
+    Hits@1: 0.0298
+    Hits@5: 0.1012
+    Hits@10: 0.1786
+    ECE: 0.0191
+  artifact_status: verified checkpoint/result; conflicting missing JSON writer in full cell
+  methodological_status: historical proof-of-concept with negative-label leakage, stochastic evaluation, and missing 10-trajectory averaging
+  notes: Cell e11aa190 contains architecture and checkpoint writer but ends interrupted and does not write results/hgt_sde_full_cold_start.json.
+
+hgt_sde_no_bridge_matched_historical:
+  code_location: research_archive/final_colab_notebook.ipynb
+  notebook_cell_id: 4f587563
+  checkpoint_path: checkpoints/hgt_sde_no_prior_matched_fullconfig_best.pt
+  checkpoint_sha256: null
+  result_path: results/hgt_sde_no_prior_matched_fullconfig_cold_start.json
+  graph_path: research_archive/hgt_sde_full_backup.zip:data/processed/hetionet_hgt_graph.pt
+  split_paths:
+    train: research_archive/hgt_sde_full_backup.zip:data/splits/train_edges.pt
+    validation: research_archive/hgt_sde_full_backup.zip:data/splits/val_edges.pt
+    test: research_archive/hgt_sde_full_backup.zip:data/splits/test_edges.pt
+    treatment: research_archive/hgt_sde_full_backup.zip:data/splits/treatment_edges.pt
+  split_seed: 42
+  model_seed: null
+  hidden_dim: 128
+  latent_dim: 128
+  layers: 2
+  heads: 4
+  dropout: 0.2
+  batch_size: 2048
+  learning_rate: 0.0005
+  negative_ratio: 5
+  sde_steps_configured: 32
+  requested_time_states: 33
+  internal_solver_steps: null
+  trajectory_samples: 1
+  solver: euler
+  checkpoint_metric: AUROC
+  reported_metrics:
+    AUROC: 0.7133
+    AUPRC: 0.0702
+    MRR: null
+    Hits@1: null
+    Hits@5: null
+    Hits@10: null
+    ECE: null
+  artifact_status: missing checkpoint and raw JSON; notebook implementation/output verified
+  methodological_status: historical proof-of-concept with negative-label leakage, stochastic evaluation, and missing 10-trajectory averaging
+  notes: Do not substitute checkpoints/hgt_sde_no_prior_best.pt; that is the original unmatched no-prior lineage.
+
+hgt_sde_no_prior_original_unmatched:
+  code_location: research_archive/final_colab_notebook.ipynb
+  notebook_cell_id: 9a79297e
+  checkpoint_path: research_archive/hgt_sde_full_backup.zip:checkpoints/hgt_sde_no_prior_best.pt
+  checkpoint_sha256: 65ae88b7c460e502ab56e9574760aa68113649288cf3f25167adb69ff748674d
+  result_path: research_archive/hgt_sde_full_backup.zip:results/hgt_sde_no_prior_cold_start.json
+  graph_path: research_archive/hgt_sde_full_backup.zip:data/processed/hetionet_hgt_graph.pt
+  split_paths:
+    train: research_archive/hgt_sde_full_backup.zip:data/splits/train_edges.pt
+    validation: research_archive/hgt_sde_full_backup.zip:data/splits/val_edges.pt
+    test: research_archive/hgt_sde_full_backup.zip:data/splits/test_edges.pt
+    treatment: research_archive/hgt_sde_full_backup.zip:data/splits/treatment_edges.pt
+  split_seed: 42
+  model_seed: 42
+  hidden_dim: 128
+  latent_dim: 128
+  layers: 2
+  heads: 4
+  dropout: 0.2
+  batch_size: 256
+  learning_rate: 0.0005
+  negative_ratio: 5
+  sde_steps_configured: 16
+  requested_time_states: 17
+  internal_solver_steps: null
+  trajectory_samples: 1
+  solver: euler
+  checkpoint_metric: AUROC
+  reported_metrics:
+    AUROC: 0.733
+    AUPRC: 0.0709
+    MRR: 0.0804
+    Hits@10: 0.1607
+    ECE: 0.0198
+  artifact_status: verified but conflicting with submitted matched no-bridge comparison
+  methodological_status: historical proof-of-concept with negative-label leakage, stochastic evaluation, and missing 10-trajectory averaging
+  notes: Original unmatched no-prior run used smaller batch size and fewer SDE steps than submitted matched no-bridge.
+
+packaged_src_scaffold:
+  code_location: src/hgtsde
+  notebook_cell_id: null
+  checkpoint_path: checkpoints/best.pt
+  checkpoint_sha256: 6192005b945801127efe40a279005fc80c5edf8e2ea59ec81fe612732e1c4488
+  result_path: null
+  graph_path: null
+  split_paths:
+    train: null
+    validation: null
+    test: null
+    treatment: null
+  split_seed: null
+  model_seed: null
+  hidden_dim: 64
+  latent_dim: 64
+  layers: 2
+  heads: 2
+  dropout: 0.1
+  batch_size: 1
+  learning_rate: 0.0003
+  negative_ratio: 5
+  sde_steps_configured: 8
+  requested_time_states: 9
+  internal_solver_steps: null
+  trajectory_samples: null
+  solver: reversible_heun
+  checkpoint_metric: loss
+  reported_metrics: {}
+  artifact_status: stale
+  methodological_status: not submitted-result implementation
+  notes: Packaged scaffold does not match notebook architecture or submitted hyperparameters.
+
