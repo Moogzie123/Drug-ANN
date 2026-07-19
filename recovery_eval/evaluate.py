@@ -4,7 +4,6 @@ import argparse
 import json
 import platform
 import subprocess
-import sys
 import time
 from pathlib import Path
 from typing import Dict, List
@@ -23,18 +22,17 @@ from recovery_eval.artifact_loader import (
     verify_treatment_edges_excluded,
 )
 from recovery_eval.historical_candidates import (
-    candidate_payload,
     flatten_candidates,
-    sample_historical_candidates,
+    get_or_create_candidate_file,
     seed_everything,
     treatment_pairs,
-    write_candidate_file,
 )
 from recovery_eval.historical_metrics import compute_historical_metrics
 from recovery_eval.notebook_models import build_full_hgt_sde, build_hgt_only, graph_sizes
 
 
 ZIP_PATH = Path("research_archive/hgt_sde_full_backup.zip")
+RESULT_SCHEMA_VERSION = 2
 
 
 def git_commit() -> str | None:
@@ -87,7 +85,7 @@ def evaluate_hgt_only(model, graph, batches, device: torch.device) -> tuple[Dict
 
 
 @torch.no_grad()
-def evaluate_full_sde(model, graph, batches, device: torch.device) -> tuple[Dict[str, float], Dict[str, int]]:
+def evaluate_full_sde(model, graph, batches, device: torch.device, progress: bool = True) -> tuple[Dict[str, float], Dict[str, int]]:
     model.eval()
     graph = graph.to(device)
     model = model.to(device)
@@ -95,7 +93,9 @@ def evaluate_full_sde(model, graph, batches, device: torch.device) -> tuple[Dict
     all_scores: List[float] = []
     all_labels: List[int] = []
     all_diseases: List[int] = []
-    for batch in batches:
+    started = time.time()
+    total = len(batches)
+    for idx, batch in enumerate(batches, 1):
         drug_ids = batch.positive_drugs + batch.negative_drugs
         labels = [1] * len(batch.positive_drugs) + [0] * len(batch.negative_drugs)
         drugs = torch.tensor(drug_ids, dtype=torch.long, device=device)
@@ -104,6 +104,13 @@ def evaluate_full_sde(model, graph, batches, device: torch.device) -> tuple[Dict
         all_scores.extend(logits.cpu().numpy().tolist())
         all_labels.extend(labels)
         all_diseases.extend([batch.disease] * len(drug_ids))
+        if progress:
+            elapsed = time.time() - started
+            print(
+                f"[hgt_sde_full] disease {idx}/{total} | "
+                f"pairs={len(drug_ids)} | elapsed={elapsed:.1f}s | device={device}",
+                flush=True,
+            )
 
     metrics = compute_historical_metrics(
         np.array(all_scores),
@@ -132,9 +139,50 @@ def load_model(model_name: str, graph, paths, device: torch.device):
     return model.to(device), checkpoint_member
 
 
-def run_one(model_name: str, seed: int, split_name: str, output_dir: Path, device: torch.device) -> Dict[str, object]:
+def result_path_for(output_dir: Path, model_name: str, seed: int, split_name: str) -> Path:
+    return output_dir / "results" / f"{model_name}_{split_name}_seed_{seed}.json"
+
+
+def candidate_path_for(output_dir: Path, seed: int, split_name: str) -> Path:
+    return output_dir / "candidates" / f"{split_name}_seed_{seed}.json"
+
+
+def is_resume_compatible(result: dict, *, model_name: str, seed: int, split_name: str, commit: str | None, checkpoint_hash: str, candidate_hash: str) -> bool:
+    return (
+        result.get("schema_version") == RESULT_SCHEMA_VERSION
+        and result.get("model_name") == model_name
+        and result.get("seed") == seed
+        and result.get("split") == split_name
+        and result.get("commit_sha") == commit
+        and result.get("checkpoint_sha256") == checkpoint_hash
+        and result.get("candidate_set_hash") == candidate_hash
+    )
+
+
+def read_existing_result(path: Path) -> dict | None:
+    if not path.exists():
+        return None
+    with path.open() as f:
+        return json.load(f)
+
+
+def handle_existing_result(path: Path, resume: bool, **compat_kwargs) -> dict | None:
+    existing = read_existing_result(path)
+    if existing is None:
+        return None
+    if is_resume_compatible(existing, **compat_kwargs):
+        if resume:
+            print(f"SKIP compatible result: {path}", flush=True)
+            existing["result_path"] = str(path)
+            return existing
+        raise RuntimeError(f"Refusing to overwrite existing compatible result without --resume: {path}")
+    raise RuntimeError(f"Existing result is incompatible and will not be overwritten silently: {path}")
+
+
+def run_one(model_name: str, seed: int, split_name: str, output_dir: Path, device: torch.device, resume: bool) -> Dict[str, object]:
     seed_everything(seed)
     started = time.time()
+    commit = git_commit()
     with ExtractedArtifacts(ZIP_PATH) as artifacts:
         paths = artifacts.paths
         graph = load_graph(paths.graph)
@@ -144,13 +192,32 @@ def run_one(model_name: str, seed: int, split_name: str, output_dir: Path, devic
         treatment_set = treatment_pairs(splits["train"], splits["validation"], splits["test"])
         split_edges = splits[split_name]
         sizes = graph_sizes(graph)
-        batches = sample_historical_candidates(split_edges, sizes.num_drugs, treatment_set)
-
-        candidate_doc = candidate_payload(model_name, seed, split_name, batches)
-        candidate_path = output_dir / f"{model_name}_seed{seed}_{split_name}_candidates.json"
-        candidate_digest = write_candidate_file(candidate_path, candidate_doc)
+        candidate_path = candidate_path_for(output_dir, seed, split_name)
+        batches, candidate_digest, candidate_created = get_or_create_candidate_file(
+            candidate_path, seed, split_name, split_edges, sizes.num_drugs, treatment_set
+        )
 
         model, checkpoint_member = load_model(model_name, graph, paths, device)
+        checkpoint_hash = sha256_archive_member(ZIP_PATH, checkpoint_member)
+        result_path = result_path_for(output_dir, model_name, seed, split_name)
+        existing = handle_existing_result(
+            result_path,
+            resume,
+            model_name=model_name,
+            seed=seed,
+            split_name=split_name,
+            commit=commit,
+            checkpoint_hash=checkpoint_hash,
+            candidate_hash=candidate_digest,
+        )
+        if existing is not None:
+            return existing
+
+        print(
+            f"RUN {model_name} seed={seed} split={split_name} "
+            f"candidate_created={candidate_created} candidate_hash={candidate_digest}",
+            flush=True,
+        )
         if model_name == "hgt_only":
             metrics, counts = evaluate_hgt_only(model, graph, batches, device)
         else:
@@ -158,16 +225,16 @@ def run_one(model_name: str, seed: int, split_name: str, output_dir: Path, devic
 
     elapsed = time.time() - started
     result = {
-        "schema_version": 1,
+        "schema_version": RESULT_SCHEMA_VERSION,
         "model_name": model_name,
         "seed": seed,
         "split": split_name,
-        "commit_sha": git_commit(),
+        "commit_sha": commit,
         "archive_path": str(ZIP_PATH),
         "checkpoint_member": checkpoint_member,
-        "checkpoint_sha256": sha256_archive_member(ZIP_PATH, checkpoint_member),
+        "checkpoint_sha256": checkpoint_hash,
         "candidate_path": str(candidate_path),
-        "candidate_hash": candidate_digest,
+        "candidate_set_hash": candidate_digest,
         "metrics": metrics,
         "counts": counts,
         "runtime_seconds": round(elapsed, 3),
@@ -177,8 +244,7 @@ def run_one(model_name: str, seed: int, split_name: str, output_dir: Path, devic
         "message_passing_edge_types": [list(edge_type) for edge_type in edge_types],
         "methodology_notice": "Historical sampled evaluation reconstruction; original RNG state is unknown and exact reproduction is not claimed.",
     }
-    output_dir.mkdir(parents=True, exist_ok=True)
-    result_path = output_dir / f"{model_name}_seed{seed}_{split_name}_metrics.json"
+    result_path.parent.mkdir(parents=True, exist_ok=True)
     with result_path.open("w") as f:
         json.dump(result, f, indent=2, sort_keys=True)
         f.write("\n")
@@ -193,6 +259,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--split", default="test", choices=["validation", "test"])
     p.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     p.add_argument("--output-dir", default="recovery_outputs")
+    p.add_argument("--resume", action="store_true", help="Skip compatible completed results; fail on incompatible outputs.")
     return p.parse_args(argv)
 
 
@@ -203,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
     summaries = []
     for seed in args.seeds:
         for model_name in args.models:
-            summaries.append(run_one(model_name, seed, args.split, output_dir, device))
+            summaries.append(run_one(model_name, seed, args.split, output_dir, device, args.resume))
     print(json.dumps({"runs": summaries}, indent=2, sort_keys=True))
     return 0
 

@@ -23,7 +23,15 @@ It intentionally does not import or reuse the stale `src/hgtsde` scaffold.
 ## Example
 
 ```bash
-python -m recovery_eval.evaluate --models hgt_only hgt_sde_full --seeds 1 2 3 --device cpu
+python -m recovery_eval.evaluate --models hgt_only hgt_sde_full --seeds 1 2 3 --device cpu --resume
+python -m recovery_eval.aggregate --input-dir recovery_outputs
 ```
 
 Generated files are written under `recovery_outputs/`, which is ignored by Git.
+
+For local recovery-development tests:
+
+```bash
+python -m pip install -r requirements-recovery-dev.txt
+python -m pytest tests/recovery_eval -q
+```
